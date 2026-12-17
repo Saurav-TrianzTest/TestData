@@ -1,0 +1,92 @@
+"TC ID","Title","Requirement(s)","Steps","Expected Result","Priority"
+"NETPPT-P01","Conditional PPT Generation: Eligible application - PPT includes the updated Slide 2 and new Slides 8 and 9 when C#/VB.NET is detected and the .NET Version Upgrade domain is available","MOD-8377 | AC1 - Conditional PPT Generation | Applicability Condition","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language (C# + VB.NET) application and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Review the slide count and order, Slide 2 (Table of Contents), Slide 8 and Slide 9","The PPT opens without a repair prompt or errors. Slide 2 includes 04 - .NET Upgrade Compatibility Assessment. Slide 8 (.NET technology footprint and dependencies) and Slide 9 (framework upgrade readiness, violation severity distribution, top categories with critical violations) are present under the .NET Upgrade Compatibility Assessment title. All other slides are present as in the Reference PPT.","High"
+"NETPPT-P02","Slide 2 Table of Contents - .NET Upgrade Compatibility Assessment is added as section 04 and the remaining sections retain their existing sequence and numbering","MOD-8377 | AC2 - Slide 2 Update | Functional Requirement 1","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible .NET application (C# and/or VB.NET) and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 2 and compare the Table of Contents entries, numbering, order and formatting with the Reference PPT","Section 04 reads .NET Upgrade Compatibility Assessment. All other sections appear in the same sequence and with the same numbering as defined in the Reference PPT - no section missing, duplicated or renumbered incorrectly. The new entry uses the same font, size, alignment and spacing as the other entries.","High"
+"NETPPT-P03","Slide 8 Application Technology Details - Application Type, Framework, Frontend, Database, Solutions, Projects and Shared Library are dynamically populated and match the dashboard","MOD-8377 | AC3 - Slide 8 Technology Details | Functional Requirement 2 - Application Technology Details","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application with a known profile - C# ASP.NET MVC (.NET Framework 4.7.2), Razor + jQuery frontend, SQL Server database, 2 solutions, 9 projects, 2 shared libraries - and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; note the Application Profile and Application Structure values
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 8 and compare each Application Technology Details metric with the dashboard","Slide 8 shows Application Type = ASP.NET MVC (.NET Framework) (primary type), Framework = .NET Framework 4.7.2, Frontend = the detected frontend (Razor / jQuery), Database = SQL Server, Solutions = 2, Projects = 9, Shared Library = 2. Every value matches the Assessment Dashboard, and none is placeholder, template default or hardcoded text.","High"
+"NETPPT-P04","Slide 8 Overall application values - Technology details represent the whole mixed-language application, not separate C# and VB.NET values","MOD-8377 | AC3 - Slide 8 Technology Details (overall application, not per language)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application with 2 solutions, 8 projects (5 .csproj + 3 .vbproj) and 2 shared libraries (1 C#, 1 VB.NET); complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; switch between the C# and VB.NET tabs and note that the application-level values do not change
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 8 and check Projects, Shared Library and the other technology details","Slide 8 shows Projects = 8 (not 5 or 3) and Shared Library = 2 (not 1). Each metric has a single application-level value - no separate C# or VB.NET columns or rows. Application Type, Framework, Frontend and Database show the overall application values exactly as on the dashboard.","High"
+"NETPPT-P05","Slide 8 Application Characteristics - Project References, Commercial Components, COM/Native Dependencies, Orphan Projects and Technology Footprint match the dashboard","MOD-8377 | AC4 - Slide 8 Application Characteristics | Functional Requirement 2 - Application Characteristics","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application with known characteristics: 7 project-to-project references, 3 commercial components (e.g., Telerik, DevExpress, Crystal Reports), 2 COM references + 1 native dependency, 1 orphan project and a Hybrid footprint (.NET Framework 4.8 + .NET 8 runtime projects); complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; note Project References, Commercial Components, COM/Native Dependencies, Orphan Projects and Technology Footprint
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 8 and compare each Application Characteristics metric with the dashboard","Slide 8 shows Project References = 7, Commercial Components = 3, COM / Native Dependencies = 3, Orphan Projects = 1 and Technology Footprint = Hybrid. Every count matches the corresponding Assessment Dashboard metric.","High"
+"NETPPT-P06","Slide 9 Framework Upgrade Readiness - Readiness percentage on Slide 9 matches the Framework Readiness Score on the dashboard","MOD-8377 | AC5 - Slide 9 Framework Upgrade Readiness","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Use 2 eligible assessed applications with different readiness - App 1 in the Low band (below 40%) and App 2 in the High band (above 70%)
+4] For each application, navigate to the Assessment Dashboard, open the .NET Version Upgrade assessment domain and note the Framework Readiness Score
+5] Generate and download the Individual Application Assessment PPT for each application
+6] Open Slide 9 in each PPT and check the Framework Upgrade Readiness percentage","Slide 9 shows the Framework Upgrade Readiness as a percentage, equal to the dashboard Framework Readiness Score with the same rounding, for both applications. The two PPTs show different values matching their own dashboards, confirming the value is dynamic and not hardcoded.","High"
+"NETPPT-P07","Slide 9 Violation Severity Distribution - Critical, High, Medium and Low/Informational counts combine C# and VB.NET findings","MOD-8377 | AC6 - Slide 9 Violation Severity Distribution","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application with known per-language counts - C#: Critical 5, High 8, Medium 12, Low 4; VB.NET: Critical 3, High 2, Medium 6, Low 7 - and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; check Issue Distribution
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 9 and check the Violation Severity Distribution","Slide 9 shows Critical 8, High 10, Medium 18 and Low / Informational 11 - the combined C# + VB.NET counts, not the values of either language alone. All 4 counts match the dashboard Issue Distribution.","High"
+"NETPPT-P08","Slide 9 Top Critical Categories: Combined aggregation - Categories are ranked on combined C# + VB.NET critical counts, not per language","MOD-8377 | AC7 - Slide 9 Top Critical Categories | Aggregation Logic","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application seeded so that per-language and combined rankings differ (use real categories from the rule catalog): Category A - C# 6 critical, VB.NET 0; Category B - C# 4 critical, VB.NET 5; Category C - C# 1 critical, VB.NET 3; complete the code scan and assessment
+4] Navigate to the Assessment Dashboard, open the .NET Version Upgrade assessment domain and confirm the critical counts per category in the C# and VB.NET tabs using the Critical chip
+5] Generate and download the Individual Application Assessment PPT for the application
+6] Open Slide 9 and check the order, categories and counts in the Top Categories with Critical Violations table","The table lists Category B (9), Category A (6), Category C (4), in descending order of combined critical count. The order is not the C#-only order (A 6, B 4, C 1) or the VB.NET-only order (B 5, C 3). Each category appears in one row with the combined count (no separate rows per language), and the Severity column shows Critical for every row.","High"
+"NETPPT-P09","Slide 9 Top Critical Categories: Critical-only filter & table structure - Only categories with critical violations are listed, with Category, Count and Severity columns in descending order","MOD-8377 | AC7 - Slide 9 Top Critical Categories (critical-only, columns, ranking)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application seeded with: Category D - 0 critical but many High/Medium findings; Category E - 2 critical + 10 High; Category F - 4 critical; complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 9 and check the columns, rows, counts and order of the Top Categories with Critical Violations table","The table has exactly the columns Category, Count and Severity. Category D is not listed (no critical violations). Category F (4) is listed above Category E (2), and E's count includes only its 2 critical findings, not its High findings. Severity = Critical for every row. The rows shown follow the existing Slide 9 table design and the table does not overflow the slide.","High"
+"NETPPT-P10","Single-language applications - Slide 9 uses C# findings for C#-only applications and VB.NET findings for VB.NET-only applications","MOD-8377 | AC8 - Single-Language Applications","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard App C (C#-only) and App V (VB.NET-only), both with critical findings, and complete the code scan and assessment for both
+4] For each application, confirm on the Assessment Dashboard that .NET Version Upgrade is displayed as the additional assessment domain and note the severity counts and the critical counts per category
+5] Generate and download the Individual Application Assessment PPT for each application
+6] Open Slides 2, 8 and 9 in each PPT and compare Slide 9 values with the dashboard","Both applications are eligible, so Slides 2, 8 and 9 include the .NET content. App C: Slide 9 severity distribution and top critical categories come from C# findings and match the dashboard. App V: Slide 9 values come from VB.NET findings and match the dashboard. The missing language causes no error, empty section or zero-filled placeholder for that language.","High"
+"NETPPT-P11","Report Consistency - Existing PPT formatting, design and slide sequence are preserved, and a regenerated PPT reflects the latest assessment after a re-scan","MOD-8377 | AC10 - Report Consistency","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application and complete the code scan and assessment
+4] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+5] Compare every slide with the Reference PPT: theme/master, fonts, colours, logos, header/footer, page numbers and slide sequence
+6] Remove 2 critical violations from the source code and re-trigger the code scan and assessment
+7] Regenerate and download the PPT and compare Slides 8 and 9 with the updated Assessment Dashboard","Existing slides keep their formatting, design and relative order. New Slides 8 and 9 use the same theme and layout conventions as the rest of the deck, and page numbers run in sequence. After the re-scan, the regenerated PPT shows the updated Critical count and top categories matching the updated dashboard - no stale or cached values from the previous run.","Medium"
+"NETPPT-N01","Conditional PPT Generation: Non-eligible application - No .NET Upgrade Compatibility content appears in the PPT for applications without C#/VB.NET","MOD-8377 | AC1 - Conditional PPT Generation, AC2 - Slide 2 Update, AC10 - Report Consistency","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a non-.NET application (e.g., Java or Python only) and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm the .NET Version Upgrade domain is not displayed
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Compare the Table of Contents, slide count and slide sequence with the existing (pre-enhancement) PPT structure for the same application type, and search the PPT for the text .NET Upgrade","Slide 2 is unchanged, with no 04 - .NET Upgrade Compatibility Assessment entry and the original numbering. No .NET Upgrade Compatibility slides are added, so slide count and sequence match the existing structure. There are no empty, N/A or placeholder .NET slides, and searching the PPT finds no .NET Upgrade Compatibility text.","High"
+"NETPPT-N02","Conditional PPT Generation: Domain not available - PPT remains unchanged when C# source exists but .NET Version Upgrade is not shown as an additional assessment domain","MOD-8377 | AC1 - Conditional PPT Generation (both conditions required)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an application that contains C# source but for which the .NET Version Upgrade domain is not shown (e.g., a Java application with a few loose .cs utility scripts and no .sln/.csproj/.vbproj)
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is NOT displayed as an additional assessment domain (if it is displayed, the application is eligible - pick different test data)
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Check Slide 2 and the full slide list","The PPT keeps the existing content and structure: Slide 2 has no 04 - .NET Upgrade Compatibility Assessment entry and no .NET Slides 8/9 are added. Detecting C# alone does not trigger the new slides - the .NET Version Upgrade domain must also be available on the dashboard.","Medium"
+"NETPPT-N03","No Critical Findings - Top Categories table shows an appropriate empty state and no categories or counts are fabricated","MOD-8377 | AC9 - No Critical Findings","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application with only High, Medium and Low findings and no Critical findings; complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; confirm Critical = 0 in Issue Distribution and the Critical chip shows no findings in each language tab
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slide 9 and check the Violation Severity Distribution and the Top Categories with Critical Violations table","Violation Severity Distribution shows Critical = 0, and High, Medium and Low / Informational match the dashboard. The Top Categories table shows an appropriate empty state (e.g., No critical violations detected) - no category rows, no zero-count rows and no template placeholder rows. High or Medium categories are not moved up into the table, and the slide layout stays intact.","High"
+"NETPPT-N04","Unavailable metrics - Slides 8 and 9 show N/A, consistent with the dashboard, for metrics that could not be determined, without fabricated values","MOD-8377 | AC10 - Report Consistency, AC9 - No fabricated values","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an eligible application where one project fails analysis (e.g., malformed .vbproj) and the database/frontend cannot be determined; complete the code scan and assessment
+4] Navigate to the Assessment Dashboard and confirm .NET Version Upgrade is displayed as the additional assessment domain; note which metrics show N/A
+5] Generate and download the Individual Application Assessment PPT for the application and open it in PowerPoint
+6] Open Slides 8 and 9 and compare every metric with the dashboard","PPT generation completes without failure. Slides 8 and 9 show N/A exactly where the dashboard shows N/A - not 0, blank, null or undefined - and all other metrics are populated and match the dashboard. No value is invented for an unavailable metric.","Medium"

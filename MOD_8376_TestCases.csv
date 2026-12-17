@@ -1,0 +1,105 @@
+"TC ID","Title","Requirement(s)","Steps","Expected Result","Priority"
+"NETDASH-P01","Dashboard Load - .NET Version Upgrade Compatibility view displays assessment data for the selected .NET application with no stale data after switching applications","MOD-8376 | AC: Dashboard displays assessment data for the selected .NET application","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard two .NET applications with different profiles and complete the code scan and assessment for both: App A - VB.NET ASP.NET Web Forms on .NET Framework 4.6.1; App B - C# ASP.NET Core on .NET 8
+4] Navigate to the Assessment Dashboard for App A and open the .NET Version Upgrade assessment domain
+5] Verify all sections are displayed: Framework Readiness, Technology Footprint, Application Profile, Application Structure, Additional Assessment Metrics and Language-Based Findings / Assessment Findings
+6] Note the App A values, then navigate to the Assessment Dashboard for App B and open the same domain
+7] Navigate back to App A and compare the values with the first visit","The .NET Version Upgrade Compatibility view loads for the selected application with all sections present and no blank widgets or errors. App A shows only App A data (ASP.NET Web Forms, .NET Framework 4.6.1, VB.NET findings) and App B shows only App B data (ASP.NET Core, .NET 8, C# findings). No values from the previously viewed application carry over after switching, and returning to App A shows the same values as the first visit.","High"
+"NETDASH-P02","Framework Readiness - Score is displayed as a percentage with the correct Upgrade Compatibility band and visual indicator (Low / Moderate-Amber / High-Green)","MOD-8376 | Requirement: Framework Readiness | AC: Framework readiness classification displayed correctly","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Identify or prepare 3 assessed .NET applications whose Framework Readiness Score in the assessment output falls in each band: App L below 40% (e.g., .NET Framework 3.5 Web Forms with many legacy API findings), App M between 41% and 70%, App H above 70% (e.g., a .NET 6/8 application)
+4] For App L, navigate to the Assessment Dashboard, open the .NET Version Upgrade assessment domain and check the Framework Readiness widget (percentage, band label, visual indicator)
+5] Repeat for App M and App H
+6] Compare each displayed percentage with the Framework Readiness value in the assessment output","The score is displayed as a percentage with a visual indicator. App L (below 40%) shows Upgrade Compatibility: Low with the Low-band indicator. App M (41-70%) shows Amber with Upgrade Compatibility: Moderate. App H (above 70%) shows Green with Upgrade Compatibility: High. The percentage shown matches the assessment output value with the same rounding for all 3 applications.","High"
+"NETDASH-P03","Technology Footprint - Classification displayed on the dashboard matches the assessment result for Legacy, Modern, Hybrid and Library Only applications","MOD-8376 | Requirement: Framework Readiness - Technology Footprint classification | AC: Technology footprint classification displayed correctly","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Use 4 assessed applications: Legacy (only .NET Framework 4.8 runtime projects), Modern (only .NET 8 runtime projects), Hybrid (.NET Framework 4.7.2 + .NET 8 runtime projects) and Library Only (only .NET Standard 2.0 libraries)
+4] For each application, navigate to the Assessment Dashboard, open the .NET Version Upgrade assessment domain and check the Technology Footprint classification
+5] Compare each classification with the Technology Footprint Status in the assessment output","The dashboard shows Legacy, Modern, Hybrid and Library Only respectively for the 4 applications. Each classification matches the assessment output exactly, with no blank or default value shown.","High"
+"NETDASH-P04","Application Profile - Application Type, Current .NET Framework, Frontend Technology and Database Technology are populated from the assessment results","MOD-8376 | Requirement: Application Profile | AC: All summary metrics are populated from the corresponding assessment results","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a C# ASP.NET MVC (.NET Framework 4.7.2) application with Razor views and jQuery, SQL Server access through Entity Framework 6, plus a class library and a test project; complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Check the Application Profile section: Application Type, Current .NET Framework, Frontend Technology and Database Technology
+6] Compare each value with the assessment output","Application Type = ASP.NET MVC (.NET Framework) - the primary type, not Class Library or Test Project. Current .NET Framework = .NET Framework 4.7.2. Frontend Technology shows the detected frontend (Razor views / jQuery). Database Technology = SQL Server. Each value matches the assessment output, with no placeholder or default text.","High"
+"NETDASH-P05","Application Structure & Additional Assessment Metrics - Solutions, Projects, Shared Libraries, Orphan Projects, Code Volume (LOC), Project References, Commercial Components and COM/Native Dependencies match the assessment results","MOD-8376 | Requirement: Application Structure, Additional Assessment Metrics | AC: All summary metrics are populated from the corresponding assessment results","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application with a known structure: 2 solutions, 10 projects (7 .csproj + 3 .vbproj), 1 shared library included in both solutions, 1 orphan project, 6 project-to-project references, 2 commercial components (e.g., Telerik, Crystal Reports), 1 COM reference and 1 DllImport native dependency; count the .cs/.vb lines independently (e.g., with cloc) for reference
+4] Complete the code scan and assessment
+5] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+6] Check the Application Structure section: Total Solutions, Total Projects, Shared Libraries, Orphan Projects
+7] Check the Additional Assessment Metrics section: Code Volume (LOC), Project References, Commercial Components, COM/Native Dependencies
+8] Compare all values with the assessment output","Application Structure shows Total Solutions = 2, Total Projects = 10, Shared Libraries = 1, Orphan Projects = 1. Additional Assessment Metrics shows Project References = 6, Commercial Components = 2, COM/Native Dependencies = 2 (1 COM + 1 native), and Code Volume (LOC) equal to the LOC in the assessment output and in line with the independent count under the agreed LOC counting rule. Every value matches the assessment output.","High"
+"NETDASH-P06","Issue Distribution by Severity - Critical, High, Medium and Low counts are combined across C# and VB.NET findings and severity is displayed consistently across the dashboard","MOD-8376 | Requirement: Additional Assessment Metrics - Issue Distribution | AC: Issue severity is displayed consistently across the dashboard","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application and complete the code scan and assessment
+4] From the assessment output, note the per-language severity counts (e.g., C#: Critical 4, High 10, Medium 7, Low 3; VB.NET: Critical 2, High 5, Medium 6, Low 1)
+5] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+6] Check the Issue Distribution widget for Critical, High, Medium and Low
+7] Switch between the C# and VB.NET findings tabs and use the Impact chips to count findings per severity in each language
+8] Compare the severity labels and colours in Issue Distribution, the findings Impact column and the Impact chips","Issue Distribution shows the combined C# + VB.NET counts: Critical 6, High 15, Medium 13, Low 4 (per the example data). Each severity total equals the sum of that severity in the C# and VB.NET tabs, and the combined values do not change when switching language tabs. Severity names and colours are the same in Issue Distribution, the Impact column and the Impact chips.","High"
+"NETDASH-P07","Language-Based Findings - C# and VB.NET toggles are shown for a mixed-language application and each shows only the findings of the selected language","MOD-8376 | Requirement: Language-Based Findings | AC: C# and VB.NET findings are displayed separately based on language selection","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application with known findings in both languages and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Verify both C# and VB.NET tabs/toggles are displayed
+6] Select C# and verify the listed findings and the total findings count against the C# findings in the assessment output
+7] Select VB.NET and verify the listed findings and the total findings count against the VB.NET findings in the assessment output
+8] Switch between the tabs several times and observe the summary sections (Framework Readiness, Technology Footprint, Application Profile, Application Structure, Additional Assessment Metrics)","Both C# and VB.NET toggles are shown. The C# tab shows only findings from .cs files with a total equal to the C# total in the output; the VB.NET tab shows only findings from .vb files with a total equal to the VB.NET total. No finding appears in the wrong language tab. The summary sections stay the same when switching languages.","High"
+"NETDASH-P08","Assessment Findings: Categories, columns & expand/collapse - Findings are grouped by category with accurate issue counts and each finding shows all required columns","MOD-8376 | Requirement: Findings Details, Findings Management (expand/collapse) | AC: Findings grouped under categories with accurate issue counts; users can expand and collapse categories","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a C# application with findings across multiple rule categories and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Select the C# tab and verify each finding category shows its issue count; compare each count with the findings grouped by category in the assessment output
+6] Expand a category and verify each finding shows Component Name, File Path, Line Range, Rule Name, Impact and Description
+7] Open the source file at the File Path / Line Range of 3 findings and confirm the code there matches the rule
+8] Collapse the category; expand several categories at the same time and collapse them again","Findings are grouped under their respective categories and each category count equals the number of findings in that category in the output; the total findings count equals the sum of category counts. All 6 columns are populated for every finding (no blank, null or undefined values), Impact is one of Critical/High/Medium/Low, and the Line Range points to the violating code. Expanding a category shows its individual findings, collapsing hides them, and expanding or collapsing one category does not change the others.","High"
+"NETDASH-P09","Assessment Findings: Impact chip filter & search - Quick filter by Impact (Critical/High/Medium/Low) and search return only matching findings","MOD-8376 | Requirement: Findings Details - Impact chip filter, Findings Management - Search | AC: Search works correctly","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an application with C# findings at all 4 Impact levels and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Select the C# tab, click the Critical chip and verify the listed findings and count; repeat for High, Medium and Low
+6] Clear the chip filter and verify the full list is restored
+7] Search by a known Rule Name, then by a File Path fragment, then by a Component Name
+8] Apply a search term together with the Critical chip","Each Impact chip shows only findings of that Impact, and the count equals that severity's count for the selected language. Clearing the chip restores the full list. Search returns only findings that match the term in the searched columns (Rule Name, File Path, Component Name). Search plus chip returns only findings that match both. Clearing search and chip restores the original list and counts.","Medium"
+"NETDASH-P10","Assessment Findings: Sorting & pagination - Findings sort correctly by relevant columns and paginate without losing or duplicating records","MOD-8376 | Requirement: Findings Management - Sorting, Pagination | AC: Sorting and pagination work correctly","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard an application with more than 50 C# findings so the list spans multiple pages and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Select the C# tab and sort by Impact ascending and descending, then by File Path, Rule Name, Component Name and Line Range
+6] Navigate through the pages using next, previous, first and last (and change the page size if available)
+7] Apply a sort and move to page 2 and the last page
+8] Count the findings across all pages and compare with the total findings count","Each sortable column orders correctly in both directions: Impact by severity order (Critical > High > Medium > Low) and not alphabetically, text columns alphabetically, and Line Range numerically (e.g., 9 before 100). Sorting applies to the full findings set, not only the current page, and is kept when changing pages. The total across all pages equals the total findings count, with no finding duplicated or missing at page boundaries.","Medium"
+"NETDASH-P11","Export to CSV - Exported findings contain every finding and the total findings count, with separate C# and VB.NET tabs for a mixed-language application","MOD-8376 | Requirement: Findings Management - Export to CSV, total findings count | AC: Users can export assessment findings to CSV","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a mixed-language application with findings in both languages and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Click Export to CSV and open the downloaded file
+6] Verify the file has one tab for C# findings and one tab for VB.NET findings
+7] Verify the columns in each tab and compare the row count per tab and the total findings count with the dashboard
+8] Spot-check 5 findings per tab (Component Name, File Path, Line Range, Rule Name, Impact, Description) against the dashboard, including a description that contains commas or quotes","The export downloads successfully and contains two tabs - C# findings and VB.NET findings. Each row carries Component Name, File Path, Line Range, Rule Name, Impact and Description. The row count per tab equals that language's findings total on the dashboard, and the total findings count is shown. Spot-checked values match the dashboard, and commas or quotes in descriptions do not break or shift the columns.","High"
+"NETDASH-N01","Conditional Language Tabs - Only the detected language tab is shown for C#-only and VB.NET-only applications, and no .NET view is shown for non-.NET applications","MOD-8376 | Requirement: Language-Based Findings (conditional to language detected), Export (conditional tabs)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard 3 applications and complete the code scan and assessment: App C (C#-only), App V (VB.NET-only) and App J (Java-only, no C#/VB.NET)
+4] For App C, open the .NET Version Upgrade assessment domain, check the language tabs/toggles and Issue Distribution, and export findings to CSV
+5] Repeat for App V
+6] For App J, open the Assessment Dashboard and check whether a .NET Version Upgrade assessment domain is shown","App C shows only the C# tab - no VB.NET tab at all (not an empty VB.NET tab) - and its export contains only the C# tab. App V shows only the VB.NET tab and its export contains only the VB.NET tab. Issue Distribution for each equals that single language's counts. App J shows no .NET Version Upgrade domain, language tabs or .NET findings.","High"
+"NETDASH-N02","Framework Readiness: Threshold boundaries - Scores at band edges (0, 39, 40, 41, 70, 71, 100) each map to exactly one Upgrade Compatibility band","MOD-8376 | Requirement: Framework Readiness thresholds (Below 40% Low, 41-70% Amber Moderate, 70%+ Green High)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Prepare assessed applications (or seed assessment results in the QA environment) with Framework Readiness Scores of 0%, 39%, 40%, 41%, 70%, 71% and 100%, plus decimal scores 40.5% and 70.4% if the score can be fractional
+4] For each application, open the .NET Version Upgrade assessment domain and check the percentage, band label and visual indicator","0% and 39% show Low; 41% shows Amber / Moderate; 71% and 100% show Green / High. 40% and 70% each show exactly one band, matching the PO-confirmed rule: the requirement text leaves 40% outside every band (Below 40% vs 41-70%) and puts 70% in both Moderate (41-70%) and High (70%+). Decimal scores never fall into a gap with no band. A score with no band, or with two bands, is a defect.","Medium"
+"NETDASH-N03","Search & filter: No matching results - Search with no matches or special characters, and an Impact chip with zero findings, show a proper empty state without errors","MOD-8376 | Requirement: Findings Management - Search, Impact chip filter, Pagination","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard a C# application whose findings have no Low impact findings (only Critical/High/Medium) and complete the code scan and assessment
+4] Navigate to the Assessment Dashboard for the application and open the .NET Version Upgrade assessment domain
+5] Select the C# tab and search for zzz_no_match_123
+6] Search for special characters: ' "" % < > \ and <script>alert(1)</script>
+7] Clear the search and click the Low Impact chip
+8] Check pagination and the total findings count in each state, then clear all filters","A no-match search shows an empty-state message (e.g., No findings found) with count 0 and no phantom pages. Special characters are treated as plain text - no script runs, no server error and no broken layout. The Low chip shows an empty state with count 0. Clearing search and chip restores the full list and original counts.","Medium"
+"NETDASH-N04","Zero findings & unavailable metrics - Dashboard shows accurate zero/empty states and N/A values without fabricated counts or categories","MOD-8376 | AC: All summary metrics are populated from the corresponding assessment results (zero / N/A handling)","1] Navigate to https://qe.cmodernize.com/login
+2] Log in with authorized credentials
+3] Onboard App A: a clean, modern C# .NET 8 application with no rule violations; complete the code scan and assessment
+4] Open the .NET Version Upgrade assessment domain for App A and check Issue Distribution, the findings section and Export to CSV
+5] Onboard App B: an application where one project fails analysis (e.g., malformed .csproj) so some metrics cannot be determined; complete the code scan and assessment
+6] Open the .NET Version Upgrade assessment domain for App B and check the summary metrics","App A: Issue Distribution shows Critical 0, High 0, Medium 0, Low 0; the findings section shows an empty state with no fabricated categories or rows; export completes without error and shows total findings count 0 with column headers. App B: metrics that could not be determined show N/A, not 0, blank, null or undefined; all other metrics are populated, and the dashboard loads without errors.","Medium"
