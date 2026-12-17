@@ -1,0 +1,112 @@
+Testing Scenarios Needed-> 15
+.NET Version Upgrade Compatibility  - Assessment Dashboard
+Enhance the existing Assessment Dashboard in Concierto Modernize to display .NET version upgrade compatibility insights for assessed applications.
+
+The dashboard should provide a consolidated view of application characteristics, framework readiness, application structure, dependencies, and assessment findings to help users understand upgrade complexity and identify potential modernization challenges.
+
+Requirements
+
+Framework Readiness
+
+Display Framework Readiness Score as a percentage with a visual indicator. [Below 40% (Upgrade Compatibility: Low )  - 41-70% - Amber (Upgrade Compatibility: Moderate), 70%+ Green (Upgrade Compatibility: High)]
+
+Display Technology Footprint classification
+
+Application Profile
+
+Display the following details:
+
+Application Type
+
+Current .NET Framework
+
+Frontend Technology
+
+Database Technology
+
+Application Structure
+
+Display:
+
+Total Solutions
+
+Total Projects
+
+Shared Libraries
+
+Orphan Projects
+
+Additional Assessment Metrics
+
+Display:
+
+Code Volume (LOC)
+
+Project References
+
+Commercial Components
+
+COM/Native Dependencies
+
+Issue Distribution by severity: Critical, High, Medium, and Low [combined number from C# and vbn)
+
+Language-Based Findings
+
+Provide separate C# and VB. NET  tabs/toggles (conditional to the language detected -csharp/ vbn)
+
+Display assessment findings corresponding to the selected language.
+
+Assessment Findings
+
+Findings Details
+
+Display the following columns for each finding: [Also provide a chip filter for quick filtering basis the “Impact” - Critical/High/Medium/Low] 
+
+Component Name
+
+File Path
+
+Line Range
+
+Rule Name
+
+Impact
+
+Description
+
+Findings Management
+
+Support expanding and collapsing finding categories.
+
+Enable sorting of findings by relevant columns.
+
+Provide search functionality.
+
+Support pagination for findings.
+
+Allow exporting findings to CSV.
+
+Display the total findings count [in the same CSV keep two tabs one for C# findings and other for http://VB.NET  findings) (conditional to the language detected -csharp/ vbn)
+
+
+
+Acceptance Criteria
+
+The dashboard displays assessment data for the selected .NET application.
+
+All summary metrics are populated from the corresponding assessment results.
+
+Framework readiness and technology footprint classifications are displayed correctly.
+
+C# and http://VB.NET  findings are displayed separately based on language selection.
+
+Findings are grouped under their respective categories with accurate issue counts.
+
+Users can expand and collapse categories to view individual findings.
+
+Search, sorting, and pagination work correctly.
+
+Users can export assessment findings to CSV.
+
+Issue severity is displayed consistently across the dashboard.
+

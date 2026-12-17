@@ -1,0 +1,39 @@
+Testing Scenarios Needed- 10
+Add Missing Legacy API and Technical Debt Detection Rules for C# and VB.NET Assessment
+Requirement
+Create new detection rules for both C# and VB .NET to cover the missing Legacy API and Technical Debt indicators. 
+
+
+
+New Rules added for C# (highlighted in green): https://trianz365.sharepoint.com/:x:/s/Modernization/IQApG4JHc2JBSaVFMVxgFJpNAWvaZ9nLMbTYigAEe9jKemw?e=m287YT
+
+
+
+New Rules added for VB . NET (highlighted in green): https://trianz365.sharepoint.com/:x:/s/Modernization/IQAmkVsXaNhVRpLvi5NscrFKAes0KzHnEtdK00qe1WwM9Uw?e=WtRQRu
+
+
+
+All the rules must detect the target pattern irrespective of application type (like MVC. webapi etc). This applies to existing rules as well as newly added rules too. If any additional search patterns need to be introduced for existing rules to cover for different app types, that needs to be taken internally. 
+
+
+
+There has been few modifications in the existing rules in terms of category/severity, description (updating the description to say .NET 1O instead of .NET 8). 
+
+The central DB needs to be refreshed with these two files with all rules (existing + new).
+
+Acceptance Criteria
+
+New detection rules highlighted in green in the latest C# rule catalog are implemented and available for assessment execution.
+
+New detection rules highlighted in green in the latest VB. NET  rule catalog are implemented and available for assessment execution.
+
+All newly added rules detect the target pattern irrespective of .NET application type (like MVC, webapi etc).
+
+Existing rules continue to detect the target pattern irrespective of application type and framework implementation.
+
+Any additional search patterns, syntax checks, semantic checks, diagnostics, or detection logic required to ensure application-type-agnostic coverage are incorporated into the relevant existing and new rules.
+
+All new rules generate findings consistent with the existing rule execution and reporting framework under the language-version-upgrade.json. 
+
+The central rule repository/database is refreshed using the latest C# and VB. NET  rule catalog files, including both existing and newly added rules.
+

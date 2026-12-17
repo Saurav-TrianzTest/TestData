@@ -1,0 +1,334 @@
+Testing Scenarios Needed- 20
+[Scanner] - Include Additional Metrics for .NET applications in Code Scan and Assessment - Phase 1
+Concierto Modernize currently performs application discovery, technology assessment, dependency analysis, and modernization readiness evaluation. While these assessments provide visibility into an application's technology landscape, they do not comprehensively evaluate the quality, maintainability, complexity, technical debt, and modernization blockers within the source code itself.
+
+This enhancement introduces a comprehensive .NET Code Scanning Framework that automatically analyzes application source code repositories and generates actionable insights across code quality, technical debt, dependencies, modernization blockers, legacy technologies, maintainability, and migration complexity.
+
+The capability will provide architects, modernization consultants, and application owners with a detailed understanding of the application's code health and modernization readiness before migration activities begin.
+
+
+
+Problem Statement
+
+Customers frequently possess limited visibility into the actual condition of application source code beyond basic technology stack information.
+
+Modernization initiatives often encounter challenges such as:
+
+Underestimated migration effort
+
+Hidden technical debt
+
+Legacy technology dependencies
+
+Complex code structures
+
+Unsupported third-party libraries
+
+Platform-specific implementations
+
+Build and deployment issues
+
+These challenges are often identified late in modernization programs, resulting in cost overruns, timeline delays, and increased project risks.
+
+A structured code scanning framework is required to proactively identify these risks and provide measurable inputs into modernization planning and effort estimation.
+
+
+
+Functional Requirements
+
+The following table lists the scope of metrics for the December release.
+
+Category
+
+Report Metric
+
+Technology Inventory
+
+Solutions
+
+Technology Inventory
+
+Projects
+
+Technology Inventory
+
+Shared Libraries
+
+Technology Inventory
+
+Orphan Projects
+
+Technology Inventory
+
+Framework
+
+Technology Inventory
+
+Application Type
+
+Technology Inventory
+
+Database
+
+Technology Inventory
+
+Frontend
+
+Code Complexity
+
+Technical Debt Findings {For csharp and VB .NET}
+
+Code Complexity
+
+Legacy API Findings {For csharp and VB . NET }
+
+Dependency Analysis
+
+Project References
+
+Dependency Analysis
+
+Third Party Components/Commercial Component
+
+Dependency Analysis
+
+COM/Native Dependencies
+
+Scoring
+
+Framework Gap Score
+
+Executive Summary
+
+Technology Footprint Status
+
+ 
+
+Functional Requirements
+
+Technology Inventory
+
+The assessment should identify and report the following application-level metrics:
+
+Solutions: Total number of solutions identified in the repository.
+
+Projects: Total number of C# and http://VB.NET  projects.
+
+Shared Libraries: Libraries shared across multiple solutions/applications.
+
+Orphan Projects: Projects not associated with any discovered solution.
+
+Framework: Target framework family and version identified from project configurations.
+
+Application Type: Primary application type and other detected application types.
+
+Database: Database technologies identified within the application.
+
+Frontend: Frontend technologies used by the application.
+
+Application Technology Identification
+
+The scanning framework should identify the following application types based on the source code, project configurations, and technology-specific indicators:
+
+ASP . NET  Web Forms
+
+ASP .NET  MVC (.NET Framework)
+
+ASP .NET Web API (.NET Framework)
+
+ASP . NET Core
+
+WCF Service
+
+WCF Client Only
+
+Windows Service
+
+WinForms
+
+WPF
+
+Console Application
+
+Class Library
+
+Batch / Scheduled Job
+
+SSIS
+
+Angular + .NET
+
+Test Project
+
+The assessment should identify the primary application type and any additional detected types.
+
+Rule Violations - Legacy API , Technical Debt ( https://concierto.atlassian.net/browse/MOD-8439 ). Few new rule have been added.  
+
+Support code scanning for both C# and VB . NET to identify. 
+
+Technical Debt Findings
+
+Legacy API Findings
+
+The scanning framework should:
+
+Execute detection rules for each language.
+
+Identify occurrences of technical debt and legacy API usage.
+
+Capture rule-level findings with severity and supporting evidence.
+
+Maintain findings separately for C# and VB . NET.
+
+Dependency Analysis
+
+The assessment should identify and report:
+
+Project References: Dependencies between projects within the application.
+
+Third-Party Components: External packages and libraries used by the application.
+
+Commercial Components: Commercial/vendor-specific dependencies identified within the third-party inventory.
+
+COM Dependencies: COM references and interoperability dependencies.
+
+Native Dependencies: Native/unmanaged libraries and platform-specific dependencies.
+
+Framework Gap Score
+
+Calculate and report the Framework Gap Score based on the framework assessment and scoring methodology defined in the attached document.
+
+The score should represent the application's framework modernization gap and be available at the application level.
+
+Technology Footprint Status
+
+Classify the application as:
+
+All runtime projects use .NET Framework or .NET Core 1.x–3.1
+
+Legacy
+
+All runtime projects use .NET 5 or later
+
+Modern
+
+Application contains both legacy and modern runtime projects
+
+Hybrid
+
+Application contains only .NET Standard libraries
+
+Library Only
+
+Refer to the Footprint Classification Tab for more details/examples: https://trianz365-my.sharepoint.com/:x:/g/personal/prithvi_shankar_trianz_com/IQDBPcF_JmC1QpjLRri0CaZ3AX6_ai30zBPqd2bX0Fj6nDk?e=iNwwKQ
+
+The classification should be derived from the application's framework and technology inventory using the agreed classification rules.
+
+Acceptance Criteria
+
+AC1: Repository and Project Discovery
+
+The system shall discover supported .sln, .csproj, and .vbproj files.
+
+The assessment shall report total solutions and projects.
+
+The assessment shall identify shared libraries and orphan projects.
+
+Projects appearing in multiple solutions shall not be double-counted in the application inventory.
+
+AC2: Framework Identification
+
+The system shall extract framework information from project configurations.
+
+Framework family and version shall be identified and reported.
+
+AC3: Application Type Detection
+
+The system shall support detection of all 15 application types listed in the functional requirements.
+
+The system shall identify the primary application type based on the entry-point project.
+
+Additional detected application types shall be retained as secondary types.
+
+Application-type identification shall be supported for both C# and VB .NET  projects, wherever applicable.
+
+AC4: Database and Frontend Identification
+
+The assessment shall identify database and frontend technologies using available source-code and configuration indicators.
+
+Detected technologies shall be included in the application technology inventory.
+
+Where a technology cannot be determined, the system shall not assign an unsupported classification.
+
+AC5: Technical Debt Detection
+
+The system shall execute applicable technical debt detection rules for C# and http://VB.NET .
+
+Each finding shall include the rule identifier, severity, occurrence count, and available source-code evidence.
+
+Findings shall be available separately for C# and http://VB.NET ..
+
+
+
+AC6: Third-Party and Commercial Component Identification
+
+The system shall identify third-party dependencies.
+
+Commercial components shall be identified using the configured vendor/component catalog.
+
+Third-party and commercial component counts shall be reported separately.
+
+Commercial components shall remain identifiable within the third-party inventory without duplicate counting.
+
+AC7: COM and Native Dependency Detection
+
+The system shall detect COM references and native/unmanaged dependencies.
+
+COM and native dependency counts shall be reported separately.
+
+Detected dependencies shall include available source or configuration evidence.
+
+AC10: Framework Gap Score
+
+The system shall calculate the Framework Gap Score using the agreed scoring rules as per doc. 
+
+The score shall be generated at the application level.
+
+The calculated score shall be available in the assessment output and dashboard.
+
+AC11: Technology Footprint Classification
+
+The system shall classify applicatio.
+
+Classification shall consider the application's detected framework and technology composition.
+
+Applications containing both legacy and modern .NET components shall be classified according to the agreed hybrid classification rules.
+
+The resulting classification shall be displayed in the assessment dashboard.
+
+AC12: Assessment Dashboard
+
+The dashboard shall display all agreed December release metrics.
+
+Application-level metrics shall be presented in logically grouped sections.
+
+Users shall be able to switch between C# and http://VB.NET  to view language-specific findings and total violations.
+
+Application-level metrics shall remain consistent when switching languages.
+
+The dashboard shall display the Framework Gap Score and Technology Footprint Status.
+
+AC13: Assessment Output and Reporting
+
+The assessment engine shall generate structured output for all agreed metrics.
+
+The dashboard shall consume the generated assessment results.
+
+Code Scan / Assessment findings shall remain traceable to their source evidence wherever available.
+
+AC14: Assessment Execution and Failure Handling
+
+The system shall support assessment of C#-only, VB.NET-only, and mixed-language .NET applications.
+
+Failure to analyze an individual project shall be recorded without incorrectly marking its metrics as zero. N/A in such cases can be reported on the UI.
+

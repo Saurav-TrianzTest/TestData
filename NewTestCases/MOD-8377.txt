@@ -1,0 +1,246 @@
+Testing Scenarios Needed- 15
+Title-: .NET Version Upgrade Compatibility -  PPT Report Enhancements
+Description
+
+Enhance the existing Individual Application Assessment PPT to include .NET Upgrade Compatibility information for eligible applications.
+
+The enhancement includes:
+
+Updating Slide 2 to include .NET Upgrade Compatibility Assessment in the Table of Contents.
+
+Introducing Slide 8 to display the application's .NET technology footprint and dependencies.
+
+Introducing Slide 9 to display framework upgrade readiness, violation severity distribution, and top categories with critical violations.
+
+Applicability Condition:
+
+These changes shall be applied only when:
+
+C# and/or VB . NET  is detected in the application and the Assessment Dashboard displays .NET Version Upgrade as the additional assessment domain.
+
+For all other applications, the existing PPT content and structure shall remain unchanged.
+
+
+
+Functional Requirements
+
+Reference PPT: https://trianz365-my.sharepoint.com/:p:/g/personal/prithvi_shankar_trianz_com/IQAgDp6CJlVjTI6cTiowGidFAR-DGg_3-Q0X_1nVpjJgIVo?e=a3oDck
+
+
+
+1. Slide 2: Table of Contents
+
+For eligible applications, add:
+
+04 – .NET Upgrade Compatibility Assessment
+
+The remaining sections shall retain their existing sequence and numbering.
+
+For non-eligible applications, the Table of Contents shall remain unchanged.
+
+2. Slide 8: .NET Upgrade Compatibility Assessment
+
+Display the following metrics.
+
+Application Technology Details (in sync with the Assessment dashboard)
+
+Metric
+
+Description
+
+Application Type
+
+Primary application type identified during assessment
+
+Framework
+
+Detected .NET framework and version
+
+Frontend
+
+Identified frontend technology
+
+Database
+
+Identified database technology
+
+Solutions
+
+Total number of solutions
+
+Projects
+
+Total number of projects
+
+Shared Library
+
+Total number of shared libraries
+
+Application Characteristics
+
+Metric
+
+Description
+
+Project References
+
+Total project-to-project references
+
+Commercial Components
+
+Total identified commercial components
+
+COM / Native Dependencies
+
+Total identified COM and native dependencies
+
+Orphan Projects
+
+Total projects not associated with a discovered solution
+
+Technology Footprint
+
+Application classification
+
+All metrics shall be populated dynamically using the application's .NET assessment results and should be in sync with the assessment dashboard. 
+
+3. Slide 9: .NET Upgrade Compatibility Assessment
+
+Display the following metrics.
+
+Framework Upgrade Readiness
+
+Framework Upgrade Readiness percentage.
+
+Violation Severity Distribution
+
+Critical violations
+
+High violations
+
+Medium violations
+
+Low / Informational violations
+
+Top Categories with Critical Violations
+
+Display a table containing:
+
+Column
+
+Description
+
+Category
+
+Category associated with critical findings
+
+Count
+
+Total critical violation occurrences within the category
+
+Severity
+
+Critical
+
+Aggregation Logic
+
+To identify the top categories with critical violations:
+
+Retrieve findings from both C# and VB . NET assessments.
+
+Filter findings where severity is CRITICAL.
+
+Combine the critical findings from both languages.
+
+Group findings by their category.
+
+Calculate the total critical violation occurrences for each category across both languages.
+
+Sort categories by total critical violation count in descending order.
+
+Display the top categories in the existing Slide 9 table.
+
+Important: The top categories must be determined using combined C# and VB . NET  findings, not separately for each language.
+
+For applications containing only C# or only VB . NET , use findings from the available language.
+
+Acceptance Criteria
+
+AC1: Conditional PPT Generation
+
+The new slides shall be included only when C# and/or VB . NET is detected and .NET Version Upgrade is available as the additional assessment domain.
+
+For all other applications, the PPT shall remain unchanged.
+
+AC2: Slide 2 Update
+
+Eligible applications shall display .NET Upgrade Compatibility Assessment as section 04 in the Table of Contents.
+
+Existing section numbering and sequence shall be preserved.
+
+Non-eligible applications shall retain the existing Table of Contents.
+
+AC3: Slide 8 Technology Details
+
+Slide 8 shall display Application Type, Framework, Frontend, Database, Solutions, Projects, and Shared Library metrics.
+
+All values shall be dynamically populated from the assessment results.
+
+Metrics shall represent the overall application rather than separate C# and VB . NET  values.
+
+AC4: Slide 8 Application Characteristics
+
+Slide 8 shall display Project References, Commercial Components, COM / Native Dependencies, Orphan Projects, and Technology Footprint.
+
+Counts shall be consistent with the corresponding Assessment Dashboard metrics.
+
+Technology Footprint shall display the applicable classification.
+
+AC5: Slide 9 Framework Upgrade Readiness
+
+Slide 9 shall display the application's Framework Upgrade Readiness percentage.
+
+The value shall match the corresponding assessment result displayed on the dashboard.
+
+AC6: Slide 9 Violation Severity Distribution
+
+Critical, High, Medium, and Low / Informational violation counts shall be displayed.
+
+Counts shall include findings from both C# and VB . NET .
+
+AC7: Slide 9 Top Critical Categories
+
+Critical findings from C# and VB . NET   shall be combined before category aggregation.
+
+Findings shall be grouped by category.
+
+The total critical violation count shall be calculated for each category.
+
+Categories shall be ranked in descending order of critical violation count.
+
+The table shall display Category, Count, and Severity.
+
+Only categories containing critical violations shall be included.
+
+AC8: Single-Language Applications
+
+For C#-only applications, Slide 9 shall use C# findings.
+
+For VB.NET-only applications, Slide 9 shall use VB . NET   findings.
+
+For mixed-language applications, findings from both languages shall be aggregated.
+
+AC9: No Critical Findings
+
+If no critical violations are detected, the Top Categories table shall display an appropriate empty state.
+
+No categories or counts shall be fabricated.
+
+AC10: Report Consistency
+
+Slide 8 and Slide 9 metrics shall match the corresponding assessment results.
+
+Existing PPT formatting, design, and slide sequence shall be maintained.
+
+No .NET Upgrade Compatibility content shall appear in reports for non-eligible applications.
+
