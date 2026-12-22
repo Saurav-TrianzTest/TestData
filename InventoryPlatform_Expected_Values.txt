@@ -1,0 +1,87 @@
+InventoryPlatform - Expected values (MOD-8329: Batch / Scheduled Job, SSIS, Angular + .NET)
+==========================================================================================
+
+REPO AT A GLANCE
+4 solutions. Each one is a separately deployable app with its own end-to-end flow, and all four share the SQL Server database "Inventory" (database/Inventory.sql).
+1] Inventory.Web.sln ......... Angular 15 client -> ASP.NET Core 6 API controllers -> Inventory.Core services -> Inventory.Data (Dapper) -> SQL Server
+2] Inventory.Scheduler.sln ... Quartz.NET host -> 3 jobs (replenishment planning, reservation cleanup, nightly ETL) -> Core/Data -> SQL Server; the ETL job starts Master.dtsx in SSISDB
+3] Inventory.PriceImport.sln . VB.NET Hangfire host -> recurring job at 02:30 -> runs LoadSupplierPrices.dtsx with the SSIS runtime -> checks etl.ImportBatch -> mails the summary
+4] Inventory.Etl.sln ......... SSIS project with 3 packages (LoadSupplierPrices, ExportStockSnapshot, Master)
+
+TARGET DETECTIONS AND THEIR TRIGGERS
+
+1] ANGULAR + .NET -> Inventory.Web (C#, src/Web/Inventory.Web)
+   - Inventory.Web.csproj line 1: <Project Sdk="Microsoft.NET.Sdk.Web">, net6.0, so it is an ASP.NET Core host
+   - ClientApp/angular.json (project "inventory-portal", outputPath "dist") and ClientApp/package.json with "@angular/core": "^15.2.10" (line 16)
+   - csproj lines 11-13: SpaRoot ClientApp\, SpaProxyServerUrl http://localhost:44466, SpaProxyLaunchCommand npm start; line 21: PackageReference Microsoft.AspNetCore.SpaProxy; the PublishRunWebpack target copies ClientApp\dist into wwwroot
+   - Program.cs lines 40-41: app.MapControllers() + app.MapFallbackToFile("index.html"); launchSettings.json sets ASPNETCORE_HOSTINGSTARTUPASSEMBLIES = Microsoft.AspNetCore.SpaProxy
+   - ClientApp/src/app: AppModule with routes, 5 components, and InventoryService calling /api/stock, /api/replenishment and /api/imports (all served by the 3 controllers)
+   Expected: App Type = Angular + .NET. Showing only "ASP.NET Core" is a miss. Showing ASP.NET Core in addition to Angular + .NET is acceptable.
+
+2] BATCH / SCHEDULED JOB -> 2 projects
+   a) Inventory.Scheduler (C#, .NET Framework 4.7.2, OutputType Exe, src/Jobs/Inventory.Scheduler)
+   - packages.config lines 6-7: Quartz 3.6.3 + Quartz.Plugins 3.6.3
+   - 3 Quartz.NET IJob classes: Jobs/ReplenishmentPlanningJob.cs:12, Jobs/ReservationCleanupJob.cs:13, Jobs/InventoryEtlJob.cs:13 (all [DisallowConcurrentExecution])
+   - Infrastructure/SchedulerBootstrapper.cs: new StdSchedulerFactory (line 16), JobBuilder + TriggerBuilder.WithCronSchedule (line 43)
+   - InventoryJobFactory : IJobFactory (line 13), JobExecutionLogger : IJobListener (line 12)
+   - App.config lines 15-16: XMLSchedulingDataProcessorPlugin loads quartz_jobs.xml (2 jobs, 2 cron triggers: "0 0/15 6-22 ? * MON-SAT" and "0 0 * * * ?")
+   - deploy/TaskScheduler/Inventory.Scheduler.xml: a Windows Task Scheduler boot task that starts the host
+   Expected: Batch / Scheduled Job. It has a static Main, so "Console Application" on its own is the exact miss the ticket warns about.
+
+   b) Inventory.PriceImport (VB.NET, .NET Framework 4.7.2, OutputType Exe, src/Jobs/Inventory.PriceImport)
+   - packages.config: Hangfire.Core 1.7.36 + Hangfire.SqlServer 1.7.36
+   - Scheduling/HangfireHost.vb line 36: RecurringJob.AddOrUpdate(Of PriceImportJob)("supplier-price-import", ..., cron "30 2 * * *"); line 44: BackgroundJobServer; line 33: UseSqlServerStorage
+   - Import/PriceImportJob.vb lines 33-34: <AutomaticRetry(Attempts:=2)>, <DisableConcurrentExecution(3600)>
+   - Scheduling/TaskRegistration.vb: Microsoft.Win32.TaskScheduler (TaskScheduler 2.10.1): TaskService + BootTrigger that registers the host
+   Expected: Batch / Scheduled Job. It will show blank until the known VB.NET app-type bug is fixed. That is the same bug as before, not a new one.
+
+3] SSIS -> Inventory.Etl (src/Etl/Inventory.Etl)
+   - Inventory.Etl.sln line 6: project type {159641D6-6404-4A2A-AE62-294DE0FE8301} -> src\Etl\Inventory.Etl\Inventory.Etl.dtproj, solution configuration Development|Default
+   - Inventory.Etl.dtproj: DeploymentModel Project, TargetServerVersion SQLServer2019, ProtectionLevel DontSaveSensitive; the manifest lists the 3 .dtsx packages and InventoryDb.conmgr
+   - LoadSupplierPrices.dtsx: 3 Execute SQL tasks + Data Flow (Flat File Source -> Row Count -> OLE DB Destination) + an OnError handler
+   - ExportStockSnapshot.dtsx: Data Flow (OLE DB Source -> Flat File Destination)
+   - Master.dtsx: 2 Execute SQL tasks + an Execute Package Task (project reference to ExportStockSnapshot.dtsx)
+   - Project.params (3 parameters), InventoryDb.conmgr (project connection), Inventory.Etl.database
+   - Used from .NET and SQL: SsisCatalogClient.cs (catalog.create_execution / catalog.start_execution), SsisPackageRunner.vb (Microsoft.SqlServer.Dts.Runtime LoadPackage + Execute, ManagedDTS 15.0 reference), database/ssisdb/Deploy-InventoryEtl.sql (catalog.deploy_project), database/agent/Inventory-Etl-Nightly.sql (SQL Agent SSIS step /ISSERVER)
+   Expected: App Type = SSIS for Inventory.Etl. If a package count is shown, it is 3. It is not a C#/VB project, so it adds no LOC or violations.
+
+EXPECTED VALUES
+App Type - C# ................. Angular + .NET (Inventory.Web), Batch / Scheduled Job (Inventory.Scheduler), Class Library (Inventory.Core, Inventory.Data), Test Project (Inventory.Core.Tests)
+App Type - VB.NET ............. Batch / Scheduled Job (Inventory.PriceImport). Blank until the VB.NET detection bug is fixed
+App Type - SSIS ............... SSIS (Inventory.Etl). This is application level, so it should show the same in both the C# and VB.NET views
+Technology Footprint .......... HYBRID: legacy runtime = 2 x .NET Framework 4.7.2 exes; modern runtime = .NET 6 web host (+ .NET 6 tests)
+                                The 2 .NET Standard 2.0 libraries do not change the result (rule from NETSCAN-N03)
+                                If each solution is onboarded separately: Inventory.Web.sln = MODERN (net6 + netstandard libs, NOT Hybrid), Inventory.Scheduler.sln = LEGACY,
+                                Inventory.PriceImport.sln = LEGACY, Inventory.Etl.sln = no .NET runtime project (Modern or Hybrid there is wrong)
+Framework ..................... .NET 6.0, .NET Standard 2.0, .NET Framework 4.7.2 (exactly 3 entries)
+Frontend ...................... Angular (Bootstrap 5 is in package.json, so it may also appear if the tool lists CSS frameworks). No Razor, Web Forms or jQuery
+Database ...................... SQL Server only (System.Data.SqlClient/Dapper, MSOLEDBSQL in SSIS, SSISDB, Hangfire SQL Server storage). No Oracle or PostgreSQL
+Solutions ..................... 4
+Projects ...................... 7 = 5 C# + 1 VB.NET + 1 SSIS (.dtproj); 6 if the tool counts only .csproj/.vbproj
+Shared Library ................ 2: Inventory.Core (referenced by Data, Web, Tests, Scheduler, PriceImport; in 3 solutions) and Inventory.Data (Web, Scheduler, PriceImport; in 3 solutions)
+Orphan Projects ............... 0 (every project is in a solution)
+Project References ............ 8: Data->Core, Web->Core, Web->Data, Tests->Core, Scheduler->Core, Scheduler->Data, PriceImport->Core, PriceImport->Data
+Commercial Components ......... 0. Quartz (Apache-2.0), Hangfire.Core (LGPL, free; only Hangfire Pro is paid), TaskScheduler (MIT), Dapper, log4net. ManagedDTS and SqlClient are Microsoft
+COM / Native Dependencies ..... 0 (no COMReference, DllImport or Declare)
+Code Volume (LOC) ............. C# 1,276 lines (1,110 non-blank) in 36 files + VB.NET 428 lines (337 non-blank) in 10 files = 1,704 lines of .NET code
+                                + TypeScript 303 lines (13 files), HTML 130 (6), SQL 357 (3). The .dtsx packages are 921 lines of XML and are not code
+                                If LOC is much higher than 1,704, non-code files (dtsx/json/config) are being counted (same LOC bug as before)
+Issue Distribution ............ Low. This repo is not built for violations. A few legacy-API hits are possible in the two net472 projects
+                                (ConfigurationManager, EventLog, SmtpClient, ManagedDTS) and none in the .NET 6 / netstandard code
+
+PER PROJECT
+Project                 Lang     Framework                App Type                  Solution(s)                          LOC (lines / non-blank)
+Inventory.Web           C#       .NET 6.0                 Angular + .NET            Inventory.Web                        229 / 192 (+ ClientApp TS/HTML)
+Inventory.Scheduler     C#       .NET Framework 4.7.2     Batch / Scheduled Job     Inventory.Scheduler                  449 / 396
+Inventory.PriceImport   VB.NET   .NET Framework 4.7.2     Batch / Scheduled Job     Inventory.PriceImport                428 / 337
+Inventory.Etl           SSIS     SQL Server 2019 (SSIS)   SSIS                      Inventory.Etl                        - (3 packages)
+Inventory.Core          C#       .NET Standard 2.0        Class Library             Web, Scheduler, PriceImport          253 / 230
+Inventory.Data          C#       .NET Standard 2.0        Class Library             Web, Scheduler, PriceImport          216 / 192
+Inventory.Core.Tests    C#       .NET 6.0                 Test Project              Inventory.Web                        129 / 100
+
+WHAT COUNTS AS A BUG
+- Inventory.Scheduler shown as Console Application only, or blank
+- Inventory.Web shown as ASP.NET Core only, with no Angular + .NET
+- Inventory.Etl missing from the app types / project list, or SSIS not detected
+- Footprint MODERN or LIBRARY ONLY for the full repo (it has 2 legacy runtime exes), or Inventory.Web.sln shown as HYBRID because of the netstandard libraries
+- Angular missing from Frontend, or Oracle / PostgreSQL shown under Database
