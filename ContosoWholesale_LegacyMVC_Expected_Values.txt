@@ -1,0 +1,67 @@
+ContosoWholesale (Legacy ASP.NET MVC, multi-module) - Expected values
+=======================================================================
+
+REPO AT A GLANCE
+1 solution (Contoso.Wholesale.sln) = 1 application split into 4 modules. Every module is its own ASP.NET MVC 5 web
+application on .NET Framework 4.8, with its own layers, Web.config, database schema and IIS application. There are no
+class libraries and no test projects, so only ONE application type exists in the whole repo.
+
+Module      Project                      Folder                       Layers inside the module
+Portal      Contoso.Wholesale.Portal     src/Modules/Portal/          Controllers, Views, Models, ViewModels, Services, Integration, Infrastructure, App_Start
+Catalog     Contoso.Wholesale.Catalog    src/Modules/Catalog/         Controllers, Views, Models, ViewModels, Services, Data (EF6), Infrastructure, App_Start
+Customers   Contoso.Wholesale.Customers  src/Modules/Customers/       Controllers, Views, Models, ViewModels, Services, Data (EF6), Infrastructure, App_Start
+Sales       Contoso.Wholesale.Sales      src/Modules/Sales/           Controllers, Views, Models, ViewModels, Services, Data (EF6), Integration, Infrastructure, App_Start
+
+End-to-end flow: Sales > New order (Customers checks the account) > add lines (Catalog prices them) > Submit (Catalog
+re-prices, Customers runs the credit check) > Submitted. Portal shows a live summary of the other 3 modules.
+The modules talk over HTTP (JSON lookup actions); they never share code or tables.
+
+APP TYPE TRIGGERS (present in all 4 projects; line numbers are from the Catalog module, the other modules match)
+- Contoso.Wholesale.<Module>.csproj line 13: ProjectTypeGuids {349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc} (ASP.NET web application, C#)
+- csproj line 18: TargetFrameworkVersion v4.8; legacy (non-SDK) project format; OutputType Library
+- csproj line 93: Reference System.Web.Mvc 5.2.9.0, plus System.Web.Razor / System.Web.WebPages 3.0 (HintPath into packages\)
+- packages.config line 6: Microsoft.AspNet.Mvc 5.2.9 (+ Microsoft.AspNet.Razor, Microsoft.AspNet.WebPages)
+- Global.asax + Global.asax.cs line 11: MvcApplication : HttpApplication; line 25: RouteConfig.RegisterRoutes(RouteTable.Routes)
+- App_Start/RouteConfig.cs line 13: routes.MapRoute("Default", "{controller}/{action}/{id}")
+- Controllers/*Controller.cs: classes deriving from System.Web.Mvc.Controller, returning ActionResult / View(...)
+- Models/ folder (domain entities) + Views/<Controller>/*.cshtml Razor views + Views/Shared/_Layout.cshtml
+- Views/Web.config line 10: MvcWebRazorHostFactory from System.Web.Mvc 5.2.9
+
+Per module: Portal 1 controller / 1 model file / 6 views; Catalog 3 / 4 / 12; Customers 2 / 5 / 10; Sales 2 / 4 / 8.
+
+EXPECTED VALUES
+Application Type (primary) .... ASP.NET MVC (.NET Framework)
+Application Type (secondary) .. none. It must be the only app type, in all 4 projects
+Modules ....................... 4: Portal, Catalog, Customers, Sales (one project = one module, in src/Modules/<Module>/)
+Solutions ..................... 1
+Projects ...................... 4 (all C#)
+Shared Libraries .............. 0
+Orphan Projects ............... 0
+Project References ............ 0 (the modules call each other over HTTP, not through project references)
+Framework ..................... .NET Framework 4.8 (exactly 1 entry)
+Technology Footprint .......... Legacy (every runtime project is .NET Framework)
+Database ...................... SQL Server (Entity Framework 6.4.4 + System.Data.SqlClient). No Oracle, MySQL or PostgreSQL
+Frontend ...................... Razor (.cshtml), Bootstrap 5, jQuery + jQuery Validation (unobtrusive). Bootstrap and jQuery load from a CDN in _Layout.cshtml
+Third-party components ........ 8 unique NuGet packages: Autofac 4.9.4, Autofac.Mvc5 4.0.2, EntityFramework 6.4.4,
+                                Microsoft.AspNet.Mvc 5.2.9, Microsoft.AspNet.Razor 3.2.9, Microsoft.AspNet.WebPages 3.2.9,
+                                Microsoft.CodeDom.Providers.DotNetCompilerPlatform 2.0.1, Microsoft.Web.Infrastructure 2.0.0
+                                (31 package entries across the 4 packages.config files: Portal has no EntityFramework)
+                                Only Autofac and Autofac.Mvc5 are non-Microsoft
+Commercial Components ......... 0
+COM / Native Dependencies ..... 0 (no COMReference, no DllImport)
+Code Volume (LOC) ............. C# 4,636 lines (4,128 non-blank) in 112 files; Razor views 1,074 lines (1,055 non-blank) in 36 files
+                                Per module (C#): Portal 439, Catalog 1,360, Customers 1,394, Sales 1,443
+                                SQL scripts (179 lines) and config/csproj files are not code
+Issue Distribution ............ Some legacy API findings are expected (System.Web, EF6, ConfigurationManager, JavaScriptSerializer), all in C#.
+                                VB.NET: 0, because there is no VB.NET code
+
+WHAT COUNTS AS A BUG
+- Any second app type. Watch for these in particular:
+  * ASP.NET Web API (.NET Framework): the Lookup controllers return JSON, but they are MVC Controllers (JsonResult).
+    There is no System.Web.Http, ApiController or WebApiConfig anywhere
+  * ASP.NET Web Forms: every module has Global.asax, but there is no .aspx / .aspx.cs file anywhere
+  * Class Library: the projects have OutputType Library, but they are web applications (MVC ProjectTypeGuids)
+  * Console Application, Windows Service, WCF, Test Project: none of their triggers exist
+- Modules not split into exactly 4 (Portal, Catalog, Customers, Sales), or the repo shown as a single module
+- Framework showing anything other than .NET Framework 4.8; Footprint not Legacy
+- Database or Frontend left blank

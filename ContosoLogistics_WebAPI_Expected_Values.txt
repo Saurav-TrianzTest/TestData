@@ -1,0 +1,66 @@
+ContosoLogistics (.NET 8 ASP.NET Core Web API, multi-module) - Expected values
+================================================================================
+
+REPO AT A GLANCE
+1 solution (Contoso.Logistics.sln) = 1 application split into 4 modules. Every module is its own ASP.NET Core Web API
+on .NET 8, with its own layers, Program.cs, appsettings, database schema and Swagger. There are no class libraries,
+test projects, workers or front ends, so only ONE application type exists in the whole repo.
+
+Module      Project                           Folder                    Routes                                   Calls
+Fleet       Contoso.Logistics.Fleet.Api       src/Modules/Fleet/        api/vehicles, api/drivers                -
+Shipments   Contoso.Logistics.Shipments.Api   src/Modules/Shipments/    api/shipments                            Fleet
+Tracking    Contoso.Logistics.Tracking.Api    src/Modules/Tracking/     api/tracking/{shipmentNumber}/events     Shipments
+Billing     Contoso.Logistics.Billing.Api     src/Modules/Billing/      api/invoices, api/rate-cards             Shipments
+
+Layers inside every module: Controllers, Contracts (request/response DTOs), Application (services), Domain (entities,
+rules), Infrastructure (EF Core DbContext + configurations, exception handler), Infrastructure/Clients (typed HttpClients).
+
+End-to-end flow: Fleet registers vehicles and drivers > Shipments books a shipment and assigns a vehicle (Fleet checks
+and reserves it) > Tracking records the pick-up scan (Shipments dispatches) and the delivery scan (Shipments delivers,
+Fleet releases the vehicle) > Billing invoices the delivered shipment (reads it from Shipments), then issues it and
+records the payment. Each module has a .http file with these requests in order.
+
+APP TYPE TRIGGERS (present in all 4 projects)
+- Contoso.Logistics.<Module>.Api.csproj line 1: <Project Sdk="Microsoft.NET.Sdk.Web"> (SDK-style)
+- csproj line 4: <TargetFramework>net8.0</TargetFramework>
+- Program.cs (top-level statements, no static Main): var builder = WebApplication.CreateBuilder(args);
+  builder.Services.AddControllers(); ... app.MapControllers(); app.Run();
+  (Fleet module: lines 7, 19 and 44)
+- Controllers/*Controller.cs: [ApiController], [Route("api/...")], classes deriving from ControllerBase, [HttpGet]/[HttpPost] actions
+- Properties/launchSettings.json (Kestrel https 7101-7104), appsettings.json / appsettings.Development.json
+
+EXPECTED VALUES
+Application Type (primary) .... ASP.NET Core
+Application Type (secondary) .. none. It must be the only app type, in all 4 projects
+Modules ....................... 4: Fleet, Shipments, Tracking, Billing (one project = one module, in src/Modules/<Module>/)
+Solutions ..................... 1
+Projects ...................... 4 (all C#)
+Shared Libraries .............. 0
+Orphan Projects ............... 0
+Project References ............ 0 (the modules call each other over HTTP with typed HttpClients)
+Framework ..................... .NET 8.0 (exactly 1 entry)
+Technology Footprint .......... Modern (every runtime project is .NET 5 or later)
+Database ...................... SQL Server (Microsoft.EntityFrameworkCore.SqlServer 8.0.11). No Oracle, MySQL or PostgreSQL
+Frontend ...................... none / N/A. This is an API-only application; Swagger UI is a developer tool, not a front end
+Third-party components ........ 4 unique NuGet packages: Microsoft.EntityFrameworkCore.SqlServer 8.0.11,
+                                Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore 8.0.11,
+                                Microsoft.Extensions.Http.Resilience 8.10.0 (Shipments, Tracking, Billing), Swashbuckle.AspNetCore 6.6.2
+                                (15 PackageReference entries: Fleet has 3, the other modules 4 each)
+                                Only Swashbuckle.AspNetCore is non-Microsoft
+Commercial Components ......... 0
+COM / Native Dependencies ..... 0
+Code Volume (LOC) ............. C# 2,715 lines (2,353 non-blank) in 58 files
+                                Per module: Fleet 735, Shipments 689, Tracking 496, Billing 795
+                                SQL scripts (159 lines), .http (130) and json files are not code
+Issue Distribution ............ Low: modern APIs only (no System.Web, no .NET Framework APIs). VB.NET: 0, because there is no VB.NET code
+
+WHAT COUNTS AS A BUG
+- Any second app type. Watch for these in particular:
+  * Console Application: SDK web projects build as executables, but Program.cs uses top-level statements with
+    WebApplication; there is no static Main
+  * Class Library or Test Project: there are none
+  * Windows Service / Batch / Scheduled Job: there is no BackgroundService, IHostedService, Quartz or Hangfire
+  * ASP.NET Web API (.NET Framework): that type is for System.Web.Http; this repo is ASP.NET Core
+- Modules not split into exactly 4 (Fleet, Shipments, Tracking, Billing)
+- Framework showing anything other than .NET 8.0; Footprint not Modern
+- A Frontend value (for example Razor or Angular) reported for this repo
