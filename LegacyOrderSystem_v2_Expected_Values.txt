@@ -1,0 +1,41 @@
+LegacyOrderSystem v2 - Expected dashboard values (MOD-8376 / MOD-8377)
+=====================================================================
+
+HOW THE DEV FEEDBACK IS COVERED
+1] Separate solution per app with an end-to-end flow: 7 solutions - LegacyOrder.Mvc.sln, LegacyOrder.WebForms.sln, LegacyOrder.Wcf.sln, LegacyOrder.Api.sln, LegacyOrder.Wpf.sln, LegacyOrder.Desktop.sln, LegacyOrder.Batch.sln. Each app runs UI/endpoint -> service -> repository -> SQL Server (schema in database/LegacyOrders.sql).
+2] Legacy MVC: src/Web/LegacyOrder.Mvc has explicit Controllers/ (Home, Orders, Customers), Models/ (7 view models), Views/ (Home, Orders, Customers, Shared + Views/web.config), a System.Web.Mvc 5.2.7 reference, using System.Web.Mvc, and Global.asax + RouteConfig.
+3] Core Web API (.NET 6+): src/Web/LegacyOrder.Api is SDK-style <Project Sdk="Microsoft.NET.Sdk.Web">, targets net8.0, and its Program.cs calls builder.Services.AddControllers() and app.MapControllers(). Controllers use [ApiController] : ControllerBase.
+4] Web Forms: src/Web/LegacyOrder.WebForms has its own Global.asax + Global.asax.cs, Site.Master, and Default.aspx, Orders/OrderList.aspx, Orders/OrderDetails.aspx, Error.aspx, each with .aspx.cs + .aspx.designer.cs.
+
+EXPECTED VALUES
+Framework Upgrade Readiness ... Low band expected (11 of 12 projects are .NET Framework with heavy legacy API use; the .NET 8 API may lift the % slightly). Exact % comes from the scoring doc.
+Technology Footprint .......... HYBRID (legacy .NET Framework runtime projects + the .NET 8 LegacyOrder.Api)
+App Type - C# ................. ASP.NET MVC (.NET Framework), ASP.NET Web Forms, ASP.NET Core (Web API), WCF Service, WPF, Console Application, Class Library, Test Project
+App Type - VB.NET ............. WinForms, WCF Client Only, Windows Service, Class Library (blank until the known VB.NET detection bug is fixed)
+Framework ..................... .NET Framework 4.0, 4.5, 4.6.1, 4.6.2, 4.7.2, 4.8 + .NET 8.0
+Frontend ...................... Razor (MVC Views), ASP.NET Web Forms, jQuery, Bootstrap, Kendo UI (desktop: WPF, WinForms)
+Database ...................... SQL Server, Oracle, MS Access
+Solutions ..................... 7
+Projects ...................... 12 (9 C# + 3 VB.NET); 11 if orphans are excluded
+Shared Library ................ 3 (LegacyOrder.Domain, LegacyOrder.Data, LegacyOrder.Common)
+Orphan Projects ............... 1 (LegacyOrder.Migrator)
+Project References ............ 21
+Commercial Components ......... 5 vendors (Telerik/Kendo, Aspose.Cells, Syncfusion, DevExpress, Crystal Reports)
+                                12 if counted per unique package/assembly
+                                21 = every packages.config line + every DLL reference counted separately (this means the duplicate-counting bug is still there)
+COM / Native Dependencies ..... 7 = 3 COM (Excel, ADODB, Scripting Runtime) + 4 native libs (advapi32.dll, kernel32.dll, user32.dll, LegacyCrypto.dll) from 6 DllImport/Declare statements
+Code Volume (LOC) ............. C# 3,958 lines (3,495 non-blank) + VB.NET 1,177 lines (990 non-blank) = 5,135 lines of code
+                                + 531 lines of views/markup/scripts (.cshtml, .aspx, .Master, .xaml, .js, .css)
+Issue Distribution ............ Non-zero for both languages: 51 distinct C# patterns (165 hit lines), 37 distinct VB.NET patterns (108 hit lines)
+C# / VB.NET tabs .............. Both
+
+FRAMEWORK PER PROJECT
+.NET Framework 4.0   : LegacyOrder.Migrator (orphan)
+.NET Framework 4.5   : LegacyOrder.Common
+.NET Framework 4.6.1 : LegacyOrder.Domain, LegacyOrder.Data (VB), LegacyOrder.WcfService
+.NET Framework 4.6.2 : LegacyOrder.WebForms, LegacyOrder.Batch (VB)
+.NET Framework 4.7.2 : LegacyOrder.Mvc, LegacyOrder.Mvc.Tests
+.NET Framework 4.8   : LegacyOrder.Wpf, LegacyOrder.Desktop (VB)
+.NET 8.0             : LegacyOrder.Api
+
+The README.md inside the zip lists every planted violation with its file and line number, to check the Line Range column.
